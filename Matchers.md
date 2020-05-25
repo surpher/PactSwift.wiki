@@ -1,13 +1,27 @@
-`DecimalLike(_:)`
+## `DecimalLike(_:)`
 
-`EachLike(_:min:max:)`
+TODO
 
-`EqualTo(_:)`
+## `EachLike(_:min:max:)`
 
-`IncludesLike(_:)`
+TODO
 
-`IntegerLike(_:)`
+## `EqualTo(_:)`
 
-`RegexLike(_:term:)`
+TODO
 
-`SomethingLike(_:)`
+## `IncludesLike(_:)`
+
+TODO
+
+## `IntegerLike(_:)`
+
+TODO
+
+## `RegexLike(_:term:)`
+
+TODO
+
+## `SomethingLike(_:)`
+
+TODO
