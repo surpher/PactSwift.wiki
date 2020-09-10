@@ -1,3 +1,5 @@
+More information about Pact Matching concepts can be found at [https://docs.pact.io/getting_started/matching/](https://docs.pact.io/getting_started/matching/).
+
 ## `Matcher.DecimalLike(_:)`
 
 Defines the value expected to be returned from the server as a `Decimal`.  
