@@ -10,7 +10,7 @@ Example:
 // DSL: 
 ["amount": Matcher.DecimalLike(123.45)]
 
-// JSON expected to be returned by the provider: 
+// JSON from the provider should return a `Decimal`, MockServer will return: 
 { 
   "amount": 123.45
 }
@@ -26,7 +26,7 @@ Example:
 // DSL: 
 ["object": Matcher.EachLike("Teapot"), min: 2]
 
-// JSON expected to be returned by the provider: 
+// JSON from provider should return an array of `String`, MockServer will return: 
 { 
   "object": ["Teapot", "Teapot"]
 }
@@ -42,7 +42,7 @@ Example:
 // DSL: 
 ["amount": Matcher.EqualTo(5231)]
 
-// JSON expected to be returned by the provider: 
+// JSON from provider should return `Int` 5231, MockServer will return: 
 { 
   "amount": 5231
 }
@@ -58,7 +58,7 @@ Example:
 // DSL: 
 ["sentence": Matcher.IncludesLike("I'm", "a", "Teapot", combine: .OR, generate: "I'm such a big Teapot")]
 
-// JSON expected to be returned by the provider would include the keywords, yet MockServer will return: 
+// JSON from provider should return a `String` with the provided keywords, MockServer will return: 
 { 
   "sentence": ["I'm such a big Teapot"]
 }
@@ -74,7 +74,7 @@ Example:
 // DSL: 
 ["amount": Matcher.IntegerLike(123)]
 
-// JSON expected to be returned by the provider: 
+// JSON from provider should return an `Int`, MockServer will return: 
 { 
   "amount": 123
 }
@@ -90,7 +90,7 @@ Example:
 // DSL: 
 ["date": Matcher.RegexLike("2020-12-31", term: "\\d{4}-\\d{2}-\\d{2}")]
 
-// JSON expected to be returned by the provider is a String fitting the term, MockServer will return: 
+// JSON from provider should return a `String` fitting the Regex term, MockServer will return: 
 { 
   "date": "2020-12-31"
 }
@@ -109,7 +109,7 @@ Example:
   "amount": Matcher.SomethingLike(1)
 ]
 
-// JSON expected to be returned by the provider: 
+// JSON from provider should return a `String` and an `Int`, MockServer will return: 
 { 
   "object": "Teapot",
   "amount": 1
