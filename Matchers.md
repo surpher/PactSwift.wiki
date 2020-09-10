@@ -1,27 +1,115 @@
-## `DecimalLike(_:)`
+## `Matcher.DecimalLike(_:)`
 
-TODO
+Defines the value expected to be returned from the server as a `Decimal`.  
+Provided value is the value used as an example and that MockService will return when running your unit tests.
 
-## `EachLike(_:min:max:)`
+Example:
+```
+// DSL: 
+["amount": Matcher.DecimalLike(123.45)]
 
-TODO
+// JSON expected to be returned by the provider: 
+{ 
+  "amount": 123.45
+}
+```
 
-## `EqualTo(_:)`
+## `Matcher.EachLike(_:min:max:)`
 
-TODO
+Defines the value expected to be returned by the provider as an `Array` of type defined in the declaration.  
+Provided value is the value used as an example and that MockService will return when running your unit tests.
 
-## `IncludesLike(_:)`
+Example:
+```
+// DSL: 
+["object": Matcher.EachLike("Teapot"), min: 2]
 
-TODO
+// JSON expected to be returned by the provider: 
+{ 
+  "object": ["Teapot", "Teapot"]
+}
+```
 
-## `IntegerLike(_:)`
+## `Matcher.EqualTo(_:)`
 
-TODO
+Defines the exact value (and type) expected to be returned by the provider.  
+Provided value is the value used as an example and that MockService will return when running your unit tests.
 
-## `RegexLike(_:term:)`
+Example:
+```
+// DSL: 
+["amount": Matcher.EqualTo(5231)]
 
-TODO
+// JSON expected to be returned by the provider: 
+{ 
+  "amount": 5231
+}
+```
 
-## `SomethingLike(_:)`
+## `Matcher.IncludesLike(_:)`
 
-TODO
+Defines the value expected to be returned by the provider in the returned `String`.
+Provided value is the value used as an example and that MockService will return when running your unit tests.
+
+Example:
+```
+// DSL: 
+["sentence": Matcher.IncludesLike("Teapot")]
+
+// JSON expected to be returned by the provider: 
+{ 
+  "sentence": ["Some sentence Teapot included"]
+}
+```
+
+## `Matcher.IntegerLike(_:)`
+
+Defines the value expected to be returned by the provider is of type `Int`.
+Provided value is the value used as an example and that MockService will return when running your unit tests.
+
+Example:
+```
+// DSL: 
+["amount": Matcher.IntegerLike(123)]
+
+// JSON expected to be returned by the provider: 
+{ 
+  "amount": 123
+}
+```
+
+## `Matcher.RegexLike(_:term:)`
+
+Defines the value and term to validate expected to be returned by the provider.
+Provided value is the value used as an example and that MockService will return when running your unit tests.
+
+Example:
+```
+// DSL: 
+["date": Matcher.RegexLike("2020-12-31", term: "\\d{4}-\\d{2}-\\d{2}")]
+
+// JSON expected to be returned by the provider: 
+{ 
+  "date": "2020-12-31"
+}
+```
+
+## `Matcher.SomethingLike(_:)`
+
+Defines the type to be returned by the provider.
+Provided value is the value used as an example and that MockService will return when running your unit tests.
+
+Example:
+```
+// DSL: 
+[
+  "object": Matcher.SomethingLike("Teapot"),
+  "amount": Matcher.SomethingLike(1)
+]
+
+// JSON expected to be returned by the provider: 
+{ 
+  "object": "Teapot",
+  "amount": 1
+}
+```
