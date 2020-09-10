@@ -48,17 +48,17 @@ Example:
 
 ## `Matcher.IncludesLike(_:)`
 
-Defines the value expected to be returned by the provider in the returned `String`.
+Defines a Pact matcher that expects a set of values included in the returned `String`.
 Provided value is the value used as an example and that MockService will return when running your unit tests.
 
 Example:
 ```
 // DSL: 
-["sentence": Matcher.IncludesLike("Teapot")]
+["sentence": Matcher.IncludesLike("I'm", "a", "Teapot")]
 
-// JSON expected to be returned by the provider: 
+// JSON expected to be returned by the provider and would validate: 
 { 
-  "sentence": ["Some sentence Teapot included"]
+  "sentence": ["Some I'm sentence Teapot included a here"]
 }
 ```
 
