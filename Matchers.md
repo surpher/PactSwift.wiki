@@ -58,7 +58,7 @@ Example:
 // DSL: 
 ["sentence": Matcher.IncludesLike("I'm", "a", "Teapot", combine: .OR, generate: "I'm such a big Teapot")]
 
-// JSON expected to be returned by the provider and would validate: 
+// JSON expected to be returned by the provider would include the keywords, yet MockServer will return: 
 { 
   "sentence": ["I'm such a big Teapot"]
 }
@@ -90,7 +90,7 @@ Example:
 // DSL: 
 ["date": Matcher.RegexLike("2020-12-31", term: "\\d{4}-\\d{2}-\\d{2}")]
 
-// JSON expected to be returned by the provider: 
+// JSON expected to be returned by the provider is a String fitting the term, MockServer will return: 
 { 
   "date": "2020-12-31"
 }
