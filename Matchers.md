@@ -56,11 +56,11 @@ Provided value is the value used as an example and that MockService will return 
 Example:
 ```
 // DSL: 
-["sentence": Matcher.IncludesLike("I'm", "a", "Teapot")]
+["sentence": Matcher.IncludesLike("I'm", "a", "Teapot", combine: .OR, generate: "I'm such a big Teapot")]
 
 // JSON expected to be returned by the provider and would validate: 
 { 
-  "sentence": ["Some I'm sentence Teapot included a here"]
+  "sentence": ["I'm such a big Teapot"]
 }
 ```
 
