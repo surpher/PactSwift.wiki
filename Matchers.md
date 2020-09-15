@@ -22,7 +22,7 @@ Defines the value expected to be returned by the provider as an `Array` of type 
 Provided value is the value used as an example and that MockService will return when running your unit tests.
 
 Example:
-```
+```swift
 // DSL: 
 ["object": Matcher.EachLike("Teapot"), min: 2]
 
@@ -38,7 +38,7 @@ Defines the exact value (and type) expected to be returned by the provider.
 Provided value is the value used as an example and that MockService will return when running your unit tests.
 
 Example:
-```
+```swift
 // DSL: 
 ["amount": Matcher.EqualTo(5231)]
 
@@ -54,7 +54,7 @@ Defines a Pact matcher that expects a set of values included in the returned `St
 Provided value is the value used as an example and that MockService will return when running your unit tests.
 
 Example:
-```
+```swift
 // DSL: 
 ["sentence": Matcher.IncludesLike("I'm", "a", "Teapot", combine: .OR, generate: "I'm such a big Teapot")]
 
@@ -70,7 +70,7 @@ Defines the value expected to be returned by the provider is of type `Int`.
 Provided value is the value used as an example and that MockService will return when running your unit tests.
 
 Example:
-```
+```swift
 // DSL: 
 ["amount": Matcher.IntegerLike(123)]
 
@@ -86,7 +86,7 @@ Defines the value and term to validate expected to be returned by the provider.
 Provided value is the value used as an example and that MockService will return when running your unit tests.
 
 Example:
-```
+```swift
 // DSL: 
 ["date": Matcher.RegexLike("2020-12-31", term: "\\d{4}-\\d{2}-\\d{2}")]
 
@@ -102,7 +102,7 @@ Defines the type to be returned by the provider.
 Provided value is the value used as an example and that MockService will return when running your unit tests.
 
 Example:
-```
+```swift
 // DSL: 
 [
   "object": Matcher.SomethingLike("Teapot"),
