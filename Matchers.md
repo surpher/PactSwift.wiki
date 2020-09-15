@@ -6,7 +6,7 @@ Defines the value expected to be returned from the server as a `Decimal`.
 Provided value is the value used as an example and that MockService will return when running your unit tests.
 
 Example:
-```
+```swift
 // DSL: 
 ["amount": Matcher.DecimalLike(123.45)]
 
