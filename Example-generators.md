@@ -36,6 +36,7 @@ Use a raw `String` (eg: `#"\d{2}/\d{2,4}"#`) to avoid interpreting special chara
 {
   "someString": ExampleGenerator.RandomString(regex: #"\d{2}[a-z]"#)
 }
+```
 
 ## RandomBool()
 
@@ -46,6 +47,7 @@ Generates a random boolean value.
 {
   "someBool": ExampleGenerator.RandomBool()
 }
+```
 
 ## RandomDecimal(digits: Int)
 
