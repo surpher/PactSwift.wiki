@@ -9,10 +9,13 @@ PactSwift provides the following example generators:
 Generates a random integer value between provided `min` and `max` values.
 
 ```swift
-// DSL
+// DSL Swift:
 {
   "someInt": ExampleGenerator.RandomInt(min: 0, max: 100) 
 }
+
+// DSL Objective-C:
+@{@"someInt": [[PFGeneratorRandomInt alloc] min:@0, max:@100]};
 ```
 
 ## RandomString(size: Int)
@@ -20,10 +23,13 @@ Generates a random integer value between provided `min` and `max` values.
 Generates a random string value of the provided size characters.
 
 ```swift
-// DSL
+// DSL Swift:
 {
   "someString": ExampleGenerator.RandomString(size: 16)
 }
+
+// DSL Objective-C:
+@{@"someString": [[PFGeneratorRandomString alloc] size:@16]};
 ```
 
 ## RandomString(regex: String)
@@ -32,10 +38,13 @@ Generates a random string value from the provided regular expression.
 Use a raw `String` (eg: `#"\d{2}/\d{2,4}"#`) to avoid interpreting special characters.
 
 ```swift
-// DSL
+// DSL Swift:
 {
   "someString": ExampleGenerator.RandomString(regex: #"\d{2}[a-z]"#)
 }
+
+// DSL Objective-C:
+@{@"someString": [[PFGeneratorRandomString alloc] regex:@"\d{2}[a-z]"]};
 ```
 
 ## RandomBool()
@@ -43,10 +52,13 @@ Use a raw `String` (eg: `#"\d{2}/\d{2,4}"#`) to avoid interpreting special chara
 Generates a random boolean value.
 
 ```swift
-// DSL
+// DSL Swift:
 {
   "someBool": ExampleGenerator.RandomBool()
 }
+
+// DSL Objective-C:
+@{@"someBool": [[PFGeneratorRandomBool alloc] init]};
 ```
 
 ## RandomDecimal(digits: Int)
@@ -54,10 +66,13 @@ Generates a random boolean value.
 Generates a random decimal value (BigDecimal) with the provided number of digits.
 
 ```swift
-// DSL
+// DSL Swift
 {
   "someDecimal": ExampleGenerator.RandomDecimal(digits: 6)
 }
+
+// DSL Objective-C:
+@{@"someDecimal": [[PFGeneratorRandomDecimal alloc] digits:@6]};
 ```
 
 ## RandomHexadecimal(digits: UInt8)
@@ -65,10 +80,13 @@ Generates a random decimal value (BigDecimal) with the provided number of digits
 Generates a random hexadecimal value (String) with the provided number of digits.
 
 ```swift
-// DSL
+// DSL Swift:
 {
   "someHex": ExampleGenerator.RandomHexadecimal(digits: 12)
 }
+
+// DSL Objective-C:
+@{@"someHex": [[PFGeneratorRandomHexadecimal alloc] digits:@12]};
 ```
 
 ## RandomUUID()
@@ -76,10 +94,13 @@ Generates a random hexadecimal value (String) with the provided number of digits
 Generates a random UUID value.
 
 ```swift
-// DSL
+// DSL Swift:
 {
   "someUUID": ExampleGenerator.RandomUUID()
 }
+
+// DSL Objective-C:
+@{@"someUUID": [[PFGeneratorRandomUUID alloc] init]};
 ```
 
 ## RandomDate(format: String?)
@@ -87,10 +108,13 @@ Generates a random UUID value.
 Generates a Date value from the current date either in ISO format or using the provided format string.
 
 ```swift
-// DSL
+// DSL Swift:
 {
   "someDate": ExampleGenerator.RandomDate(format: "dd/MM/yy")
 }
+
+// DSL Objective-C:
+@{@"someDate": [[PFGeneratorRandomDate alloc] format:@"dd/MM/yy"]};
 ```
 
 ## RandomTime(format: String?)
@@ -98,10 +122,14 @@ Generates a Date value from the current date either in ISO format or using the p
 Generates a Time value from the current time either in ISO format or using the provided format string.
 
 ```swift
-// DSL
+// DSL Swift:
 {
   "someTime": ExampleGenerator.RandomTime(format: "HH:mm")
 }
+
+// DSL Objective-C:
+@{@"someTime": [[PFGeneratorRandomTime alloc] format:@"HH:mm"]};
+
 ```
 
 ## RandomDateTime(format: String?)
@@ -109,8 +137,11 @@ Generates a Time value from the current time either in ISO format or using the p
 Generates a Date and Time (timestamp) value from the current date and time either in ISO format or using the provided format string.
 
 ```swift
-// DSL
+// DSL Swift:
 {
   "someDateTime": ExampleGenerator.RandomDateTime(format: "HH:mm - dd/MM")
 }
+
+// DSL Objective-C:
+@{@"someDateTime": [[PFGeneratorRandomDateTime alloc] format:@"HH:mm - dd/MM"]};
 ```
