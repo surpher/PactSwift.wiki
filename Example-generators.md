@@ -35,7 +35,7 @@ Generates a random string value of the provided size characters.
 ## RandomString(regex: String)
 
 Generates a random string value from the provided regular expression.
-Use a raw `String` (eg: `#"\d{2}/\d{2,4}"#`) to avoid interpreting special characters.
+Use a raw `String` (eg: `#"\\d{2}/\\d{2,4}"#`) to avoid interpreting special characters.
 
 ```swift
 // DSL Swift:
@@ -44,7 +44,7 @@ Use a raw `String` (eg: `#"\d{2}/\d{2,4}"#`) to avoid interpreting special chara
 }
 
 // DSL Objective-C:
-@{@"someString": [[PFGeneratorRandomString alloc] regex:@"\d{2}[a-z]"]};
+@{@"someString": [[PFGeneratorRandomString alloc] regex:@"\\d{2}[a-z]"]};
 ```
 
 ## RandomBool()
