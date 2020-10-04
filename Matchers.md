@@ -7,8 +7,11 @@ Provided value is the value used as an example and that MockService will return 
 
 Example:
 ```swift
-// DSL: 
+// DSL Swift: 
 ["amount": Matcher.DecimalLike(123.45)]
+
+// DSL Objective-C:
+@{@"amount": [[PFMatcherDecimalLike alloc] value:[@123.45 decimalValue]]};
 
 // JSON from the provider should return a `Decimal`, MockServer will return: 
 { 
@@ -23,8 +26,11 @@ Provided value is the value used as an example and that MockService will return 
 
 Example:
 ```swift
-// DSL: 
+// DSL Swift: 
 ["object": Matcher.EachLike("Teapot"), min: 2]
+
+// DSL Objective-C:
+@{@"object": [[PFMatcherEachLike alloc] value:@"Teapot" min:@2 max:@10]};
 
 // JSON from provider should return an array of `String`, MockServer will return: 
 { 
@@ -39,8 +45,11 @@ Provided value is the value used as an example and that MockService will return 
 
 Example:
 ```swift
-// DSL: 
+// DSL Swift: 
 ["amount": Matcher.EqualTo(5231)]
+
+// DSL Objective-C:
+@{@"amount": [[PFMatcherEqualTo alloc] value:@5231]};
 
 // JSON from provider should return `Int` 5231, MockServer will return: 
 { 
@@ -58,6 +67,11 @@ Example:
 // DSL: 
 ["sentence": Matcher.IncludesLike("I'm", "a", "Teapot", combine: .OR, generate: "I'm such a big Teapot")]
 
+// DSL Objective-C:
+@{@"sentence": [[PFMatcherIncludesLike alloc] includesAll:@[@"I'm", @"a", @"Teapot", nil] generate:@"I'm such a big Teapot"]}; // for .AND
+
+@{@"sentence": [[PFMatcherIncludesLike alloc] includesAny:@[@"I'm", @"a", @"Teapot", nil] generate:@"I'm such a big Teapot"]}; // for .OR
+
 // JSON from provider should return a `String` with the provided keywords, MockServer will return: 
 { 
   "sentence": ["I'm such a big Teapot"]
@@ -71,8 +85,11 @@ Provided value is the value used as an example and that MockService will return 
 
 Example:
 ```swift
-// DSL: 
+// DSL Swift: 
 ["amount": Matcher.IntegerLike(123)]
+
+// DSL Objective-C:
+@{@"amount": [[PFMatcherIntegerLike alloc] value:@123]};
 
 // JSON from provider should return an `Int`, MockServer will return: 
 { 
@@ -87,8 +104,11 @@ Provided value is the value used as an example and that MockService will return 
 
 Example:
 ```swift
-// DSL: 
+// DSL Swift: 
 ["date": Matcher.RegexLike("2020-12-31", term: "\\d{4}-\\d{2}-\\d{2}")]
+
+// DSL Objective-C: 
+@{@"date": [[PFMatcherRegexLike alloc] value:@"2020-12-31" term: "\\d{4}-\\d{2}-\\d{2}")]};
 
 // JSON from provider should return a `String` fitting the Regex term, MockServer will return: 
 { 
@@ -103,11 +123,14 @@ Provided value is the value used as an example and that MockService will return 
 
 Example:
 ```swift
-// DSL: 
+// DSL Swift: 
 [
   "object": Matcher.SomethingLike("Teapot"),
   "amount": Matcher.SomethingLike(1)
 ]
+
+// DSL Objective-C:
+@{@"object": [[PFMatcherSomethingLike alloc] value:@"Teapot"], @"amount": [[PFMatcherSomethingLike alloc] value:@1]};
 
 // JSON from provider should return a `String` and an `Int`, MockServer will return: 
 { 
