@@ -126,7 +126,7 @@ Example:
 ["object": Matcher.RegexLike("2020:01:31", term:#"\d{4}:\d{2}:\d{4}"#)]
 
 // DSL Objective-C:
-@{@"object": [[PFMatcherRegexLike alloc] value:@"2020:01:31", term:@"\\d{4}:\\d{2}:\\d{4}"]};
+@{@"object": [[PFMatcherRegexLike alloc] value:@"2020:01:31" term:@"\\d{4}:\\d{2}:\\d{4}"]};
 
 // JSON from provider should return a `String` and an `Int`, MockServer will return: 
 { 
