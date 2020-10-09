@@ -115,26 +115,22 @@ Example:
 }
 ```
 
-## `Matcher.SomethingLike(_:)`
+## `Matcher.RegexLike(_:)`
 
-Defines the type to be returned by the provider for the given key.
-Provided value is the value used as an example and that MockService will return when running your unit tests.
+Defines the string conforming to the regex term to be returned by the provider for the given key.
+Provided value is the value used as an example that MockService will return when running your unit tests.
 
 Example:
 ```swift
 // DSL Swift: 
-[
-  "object": Matcher.SomethingLike("Teapot"),
-  "amount": Matcher.SomethingLike(1)
-]
+["object": Matcher.RegexLike("2020:01:31", term:#"\d{4}:\d{2}:\d{4}"#]
 
 // DSL Objective-C:
-@{@"object": [[PFMatcherSomethingLike alloc] value:@"Teapot"], @"amount": [[PFMatcherSomethingLike alloc] value:@1]};
+@{@"object": [[PFMatcherRegexLike alloc] value:@"2020:01:31", term:@"\\d{4}:\\d{2}:\\d{4}"]};
 
 // JSON from provider should return a `String` and an `Int`, MockServer will return: 
 { 
-  "object": "Teapot",
-  "amount": 1
+  "object": "2020:01:31"
 }
 ```
 
