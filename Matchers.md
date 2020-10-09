@@ -97,6 +97,24 @@ Example:
 }
 ```
 
+## `Matcher.MatchNull()`
+
+Defines the expected value for the given key to be `null`.
+
+Example:
+```swift
+// DSL Swift: 
+["some_nullable_key": Matcher.MatchNull()]
+
+// DSL Objective-C: 
+@{@"some_nullable_key": [[PFMatcherNull alloc] init]};
+
+// JSON from provider should return a null value for given key: 
+{ 
+  "some_nullable_key": null
+}
+```
+
 ## `Matcher.SomethingLike(_:)`
 
 Defines the type to be returned by the provider for the given key.
@@ -117,24 +135,6 @@ Example:
 { 
   "object": "Teapot",
   "amount": 1
-}
-```
-
-## `Matcher.MatchNull()`
-
-Defines the expected value for the given key to be `null`.
-
-Example:
-```swift
-// DSL Swift: 
-["some_nullable_key": Matcher.MatchNull()]
-
-// DSL Objective-C: 
-@{@"some_nullable_key": [[PFMatcherNull alloc] init]};
-
-// JSON from provider should return a null value for given key: 
-{ 
-  "some_nullable_key": null
 }
 ```
 
