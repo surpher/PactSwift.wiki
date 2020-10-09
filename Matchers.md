@@ -3,7 +3,7 @@ More information about Pact Matching concepts can be found at [https://docs.pact
 ## `Matcher.DecimalLike(_:)`
 
 Defines the value expected to be returned from the server as a `Decimal`.  
-Provided value is the value used as an example and that MockService will return when running your unit tests.
+Provided value is the value used as an example that MockService will return when running your unit tests.
 
 Example:
 ```swift
@@ -21,8 +21,8 @@ Example:
 
 ## `Matcher.EachLike(_:min:max:)`
 
-Defines the value expected to be returned by the provider as an `Array` of type defined in the declaration.  
-Provided value is the value used as an example and that MockService will return when running your unit tests.
+Defines the value expected to be returned by the provider as an `Array` of type defined in your expectation declaration.  
+Provided value is the value used as an example that MockService will return when running your unit tests.
 
 Example:
 ```swift
@@ -41,7 +41,7 @@ Example:
 ## `Matcher.EqualTo(_:)`
 
 Defines the exact value (and type) expected to be returned by the provider.  
-Provided value is the value used as an example and that MockService will return when running your unit tests.
+Provided value is the value used as an example that MockService will return when running your unit tests.
 
 Example:
 ```swift
@@ -60,7 +60,7 @@ Example:
 ## `Matcher.IncludesLike(_:)`
 
 Defines a Pact matcher that expects a set of values included in the returned `String`.
-Provided value is the value used as an example and that MockService will return when running your unit tests.
+Provided value is the value used as an example that MockService will return when running your unit tests.
 
 Example:
 ```swift
@@ -80,7 +80,7 @@ Example:
 
 ## `Matcher.IntegerLike(_:)`
 
-Defines the value expected to be returned by the provider is of type `Int`.
+Defines the value to be returned by the provider is of type `Int`.
 Provided value is the value used as an example and that MockService will return when running your unit tests.
 
 Example:
@@ -97,29 +97,51 @@ Example:
 }
 ```
 
-## `Matcher.RegexLike(_:term:)`
+## `Matcher.SomethingLike(_:)`
 
-Defines the value and term to validate expected to be returned by the provider.
+Defines the type to be returned by the provider for the given key.
 Provided value is the value used as an example and that MockService will return when running your unit tests.
 
 Example:
 ```swift
 // DSL Swift: 
-["date": Matcher.RegexLike("2020-12-31", term: "\\d{4}-\\d{2}-\\d{2}")]
+[
+  "object": Matcher.SomethingLike("Teapot"),
+  "amount": Matcher.SomethingLike(1)
+]
+
+// DSL Objective-C:
+@{@"object": [[PFMatcherSomethingLike alloc] value:@"Teapot"], @"amount": [[PFMatcherSomethingLike alloc] value:@1]};
+
+// JSON from provider should return a `String` and an `Int`, MockServer will return: 
+{ 
+  "object": "Teapot",
+  "amount": 1
+}
+```
+
+## `Matcher.MatchNull()`
+
+Defines the expected value for the given key to be `null`.
+
+Example:
+```swift
+// DSL Swift: 
+["some_nullable_key": Matcher.MatchNull()]
 
 // DSL Objective-C: 
-@{@"date": [[PFMatcherRegexLike alloc] value:@"2020-12-31" term: "\\d{4}-\\d{2}-\\d{2}")]};
+@{@"some_nullable_key": [[PFMatcherNull alloc] init]};
 
-// JSON from provider should return a `String` fitting the Regex term, MockServer will return: 
+// JSON from provider should return a null value for given key: 
 { 
-  "date": "2020-12-31"
+  "some_nullable_key": null
 }
 ```
 
 ## `Matcher.SomethingLike(_:)`
 
 Defines the type to be returned by the provider.
-Provided value is the value used as an example and that MockService will return when running your unit tests.
+Provided value is the value used as an example that MockService will return when running your unit tests.
 
 Example:
 ```swift
