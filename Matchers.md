@@ -123,10 +123,10 @@ Provided value is the value used as an example that MockService will return when
 Example:
 ```swift
 // DSL Swift: 
-["object": Matcher.RegexLike("2020:01:31", term:#"\d{4}:\d{2}:\d{4}"#)]
+["object": Matcher.RegexLike("2020:01:31", term:#"\d{4}:\d{2}:\d{2}"#)]
 
 // DSL Objective-C:
-@{@"object": [[PFMatcherRegexLike alloc] value:@"2020:01:31" term:@"\\d{4}:\\d{2}:\\d{4}"]};
+@{@"object": [[PFMatcherRegexLike alloc] value:@"2020:01:31" term:@"\\d{4}:\\d{2}:\\d{2}"]};
 
 // JSON from provider should return a `String` and an `Int`, MockServer will return: 
 { 
