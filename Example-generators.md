@@ -2,6 +2,8 @@ The example requests and response bodies stored in a pact file are static. The i
 
 An example of the date issue is a provider which only accepts a date value in the current financial year. As soon as we switch over to a new financial year (or any time period), that pact file can no longer be used.
 
+Note: In Objective-C the Example Generators are prefixed with `PFGenerator` (`PF` - Pact Foundation).
+
 PactSwift provides the following example generators:
 
 ## RandomInt(min: Int, max: Int)
