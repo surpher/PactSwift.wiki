@@ -1,5 +1,7 @@
 More information about Pact Matching concepts can be found at [https://docs.pact.io/getting_started/matching/](https://docs.pact.io/getting_started/matching/).
 
+You can use Matchers when you are defining your Request query, Request headers, Request body, Response headers and Response Body. Request path only accepts `Matcher.RegexLike(_:)`. 
+
 Note: In Objective-C, the Matchers are prefixed with `PFMatcher` (`PF` - Pact Foundation).
 
 ## `Matcher.DecimalLike(_:)`
