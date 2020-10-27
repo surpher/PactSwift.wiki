@@ -122,6 +122,8 @@ Example:
 Defines the string conforming to the regex term to be returned by the provider for the given key.
 Provided value is the value used as an example that MockService will return when running your unit tests.
 
+`Matcher.Regexlike(_:)` is the only Matcher that can be used to define a Request path. 
+
 Example:
 ```swift
 // DSL Swift: 
