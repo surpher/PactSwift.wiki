@@ -1,4 +1,4 @@
-More information about Pact Matching concepts can be found at [https://docs.pact.io/getting_started/matching/](https://docs.pact.io/getting_started/matching/).
+__More information about Pact Matching concepts can be found at [https://docs.pact.io/getting_started/matching/](https://docs.pact.io/getting_started/matching/).
 
 You can use Matchers when you are defining your Request query, Request headers, Request body, Response headers and Response Body. Request path only accepts `Matcher.RegexLike(_:)`. 
 
@@ -124,7 +124,7 @@ Example:
 Defines the string conforming to the regex term to be returned by the provider for the given key.
 Provided value is the value used as an example that MockService will return when running your unit tests.
 
-`Matcher.Regexlike(_:)` is the only Matcher that can be used to define a Request path. 
+`Matcher.Regexlike(_:)` is the only Matcher that can be used to define a Request path in a Swift project. 
 
 Example:
 ```swift
