@@ -129,8 +129,6 @@ Example:
 Defines the string conforming to the regex term to be returned by the provider for the given key.
 Provided value is the value used as an example that MockService will return when running your unit tests.
 
-`Matcher.Regexlike(_:)` is the only Matcher that can be used to define a Request path in a Swift project. 
-
 Example:
 ```swift
 // DSL Swift: 
@@ -143,6 +141,16 @@ Example:
 { 
   "object": "2020:01:31"
 }
+```
+
+`Matcher.Regexlike(_:)` is the only Matcher that can be used to define a Request path in a Swift project. Provided `value` **must** match the regex pattern.
+
+Example:
+```swift
+ .withRequest(
+   method: .GET,
+   path: Matcher.RegexLike("/hello/dear/world", term: #"^/\w+/([a-z])+/world$"#)
+ )
 ```
 
 ## `Matcher.SomethingLike(_:)`
