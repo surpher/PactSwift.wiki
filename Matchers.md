@@ -23,20 +23,25 @@ Example:
 }
 ```
 
-## `Matcher.EachLike(_:min:max:)`
+## `Matcher.EachLike(_:min:max:count:)`
 
 Defines the value expected to be returned by the provider as an `Array` of type defined in your expectation declaration.  
-Provided value is the value used as an example that MockService will return when running your unit tests.
+Provided value is the template for MockService to return when running your unit tests.
+
+`count` argument defines how many elements MockServer will generate in its response. `min`, `max` and `count` need to be a positive value where `count` must be equal or greater than `min`, and equal or less than `max`.
+Given provided `min` is greater than `max` then the lesser value will be used for `min` and greater value for `max`.
 
 Example:
 ```swift
 // DSL Swift: 
-["object": Matcher.EachLike("Teapot"), min: 2]
+["object": Matcher.EachLike("Teapot", min: 2)]
+["object": Matcher.EachLike("Teapot", min: 1, count: 2)]
+["object": Matcher.EachLike("Teapot", max: 5, count: 2)]
 
 // DSL Objective-C:
-@{@"object": [[PFMatcherEachLike alloc] value:@"Teapot" min:@2 max:@10]};
+@{@"object": [[PFMatcherEachLike alloc] value:@"Teapot" min:@2 max:@10 count:@5]};
 
-// JSON from provider should return an array of `String`, MockServer will return: 
+// JSON from provider should return an array of `String` with two , MockServer will return: 
 { 
   "object": ["Teapot", "Teapot"]
 }
