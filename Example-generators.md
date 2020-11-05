@@ -93,7 +93,7 @@ Generates a random hexadecimal value (String) with the provided number of digits
 
 ## RandomUUID()
 
-Generates a random UUID value.
+Generates a random UUID value compliant with [RFC4122](https://tools.ietf.org/htmo/rfc4122) specifically [ITU-T Rec. X.667](https://www.itu.int/rec/T-REC-X.667-201210-I/en) (ISO/IEC 9834-8:2005 section 6.5.4).
 
 ```swift
 // DSL Swift:
@@ -103,6 +103,8 @@ Generates a random UUID value.
 
 // DSL Objective-C:
 @{@"someUUID": [[PFGeneratorRandomUUID alloc] init]};
+
+// Note: generates a lowercased UUID such as "385336e1-d647-44a8-8b1b-3dbf4a073416"
 ```
 
 ## RandomDate(format: String?)
