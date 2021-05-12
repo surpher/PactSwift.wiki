@@ -1,8 +1,9 @@
 # Changes in 0.4
 
 **Dropping Rust dependency.** MockServer was moved into a separate project dependency `PactSwiftMockServer` and is exposed as a XCFramework in `PactSwiftMockServer-Dist`. 
-
 This means there is no need to make changes to the build process in the Xcode project settings.
+
+PactSwift 0.4.0 migrated to XCFrameworks.
 
 ## SPM
 
@@ -11,8 +12,6 @@ This means there is no need to make changes to the build process in the Xcode pr
 3. Optional: Remove `cargo` and `rustup` from `PATH`
 
 # Carthage
-
-PactSwift 0.4.0 migrated to XCFrameworks.
 
 1. Delete your `Carthage/Build` folder to remove any existing framework bundles.
 2. Build new XCFrameworks by running `carthage build --use-xcframeworks`. Any other arguments you build with can be provided like normal.
