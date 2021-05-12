@@ -12,4 +12,14 @@ This means there is no need to make changes to the build process in the Xcode pr
 
 # Carthage
 
-1. Remove `$(FRAMEWORK_SEARCH_PATHS)` entry for `Runpath Search Paths` in Build Settings for your test target.
+PactSwift 0.4.0 migrated to XCFrameworks.
+
+1. Delete your `Carthage/Build` folder to remove any existing framework bundles.
+2. Build new XCFrameworks by running `carthage build --use-xcframeworks`. Any other arguments you build with can be provided like normal.
+3. Remove references to the old frameworks in each of your targets:
+    * Delete references to Carthage frameworks from the target's Frameworks, Libraries, and Embedded Content section and/or its Link Binary with Libraries build phase.
+   * Delete references to Carthage frameworks from any Copy Files build phases.
+   * Delete the target's `carthage copy-frameworks` build phase, if present.
+4. Add references to XCFrameworks in each of your targets:
+    * For an application test target: In the _Build Phases_ settings tab, in the _Link Binary With Libraries_ build phase, add the `PactSwift.xcframework` from the [Carthage/Build](https://github.com/Carthage/Carthage/blob/master/Documentation/Artifacts.md#carthagebuild) folder on disk.
+5. Remove `$(FRAMEWORK_SEARCH_PATHS)` entry for `Runpath Search Paths` in Build Settings for your test target.
