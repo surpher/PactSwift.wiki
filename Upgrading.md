@@ -12,5 +12,4 @@ This means there is no need to make changes to the build process in the Xcode pr
 
 # Carthage
 
-1. Remove `$(FRAMEWORK_SEARCH_PATHS)` entry for `Runpath Search Paths` in Build Settings
-2. Remove `$(PROJECT_DIR/Carthage/Build/iOS)` entry for `Framework Search Paths` in Build Settings
+1. Remove `$(FRAMEWORK_SEARCH_PATHS)` entry for `Runpath Search Paths` in Build Settings for your test target.
