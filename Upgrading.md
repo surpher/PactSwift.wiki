@@ -5,13 +5,13 @@ This means there is no need to make changes to the build process in the Xcode pr
 
 PactSwift 0.4.0 migrated to XCFrameworks.
 
-## SPM
+### SPM
 
 1. Remove the Build Phase that builds the `libpact_mock_server.a` binary using `./Scripts/BuildPhases/build-spm-dependency` script.
 2. Remove `$BUILD_DIR/../../SourcePackages/checkouts/..` entry for `Library Search Paths` in Build Settings.
 3. Optional: Remove `cargo` and `rustup` from `PATH`
 
-# Carthage
+### Carthage
 
 1. Delete your `Carthage/Build` folder to remove any existing framework bundles.
 2. Build new XCFrameworks by running `carthage build --use-xcframeworks`. Any other arguments you build with can be provided like normal.
