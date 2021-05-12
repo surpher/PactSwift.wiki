@@ -1,4 +1,4 @@
-# Changes in 0.4
+# Changes in v0.4.x
 
 **Dropping Rust dependency.** MockServer was moved into a separate project dependency `PactSwiftMockServer` and is exposed as a XCFramework in `PactSwiftMockServer-Dist`. 
 This means there is no need to make changes to the build process in the Xcode project settings.
