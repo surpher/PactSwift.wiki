@@ -22,3 +22,4 @@ PactSwift 0.4.0 migrated to XCFrameworks.
 4. Add references to XCFrameworks in each of your targets:
     * For an application test target: In the _Build Phases_ settings tab, in the _Link Binary With Libraries_ build phase, add the `PactSwift.xcframework` from the [Carthage/Build](https://github.com/Carthage/Carthage/blob/master/Documentation/Artifacts.md#carthagebuild) folder on disk.
 5. Remove `$(FRAMEWORK_SEARCH_PATHS)` entry for `Runpath Search Paths` in Build Settings for your test target.
+6. Remove `$(PROJECT_DIR)/Carthage/Build/iOS` entry for `Framework Search Paths` in Build Settings for your test target.
