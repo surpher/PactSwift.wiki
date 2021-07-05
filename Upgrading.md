@@ -1,3 +1,22 @@
+# Changes in v0.5.x
+
+#### Swift Package distributed
+
+Exposed as an open source swift package instead of an XCFramework binary.
+
+#### Breaking changes
+
+`MockService.run()` method signature changed. Renamed `waitFor` argument into `timeout`. 
+
+`waitFor` is confusing as it might indicate the test will wait for x amount of time before it runs. `timeout` is a more appropriate argument name for the implemented behaviour.
+
+```swift
+// <0.4.x
+mockService.run(waitFor: 1) { [unowned self] testCompleted in ... }
+// >0.5.0
+mockService.run(timeout: 1) { [unowned self] testCompleted in ... }
+```
+
 # Changes in v0.4.x
 
 **Dropping Rust dependency.** MockServer was moved into a separate project dependency `PactSwiftMockServer` and is exposed as a XCFramework in `PactSwiftMockServer-Dist`. 
