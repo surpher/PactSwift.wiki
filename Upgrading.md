@@ -13,7 +13,7 @@ Exposed as an open source swift package instead of an XCFramework binary.
 ```swift
 // <0.4.x
 mockService.run(waitFor: 1) { [unowned self] testCompleted in ... }
-// >0.5.0
+// >=0.5.0
 mockService.run(timeout: 1) { [unowned self] testCompleted in ... }
 ```
 
