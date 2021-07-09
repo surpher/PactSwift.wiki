@@ -1,6 +1,6 @@
-__More information about Pact Matching concepts can be found at [https://docs.pact.io/getting_started/matching/](https://docs.pact.io/getting_started/matching/).
-
 You can use Matchers when you are defining your Request query, Request headers, Request body, Response headers and Response Body. Request path only accepts `Matcher.RegexLike(_:)`. 
+
+More information about Pact Matching concepts can be found at [https://docs.pact.io/getting_started/matching/](https://docs.pact.io/getting_started/matching/).
 
 Note: In Objective-C, the Matchers are prefixed with `PFMatcher` (`PF` - Pact Foundation).
 
@@ -143,7 +143,8 @@ Example:
 }
 ```
 
-`Matcher.Regexlike(_:)` is the only Matcher that can be used to define a Request path in a Swift project. Provided `value` **must** match the regex pattern.
+The Provided `value` **must** match the regex pattern.  
+`Matcher.Regexlike(_:)` is the only Matcher that can be used to define a Request path in a Swift project. 
 
 Example:
 ```swift
