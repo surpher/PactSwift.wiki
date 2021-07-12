@@ -126,6 +126,8 @@ Example:
 
 ## `Matcher.OneOf(_...)`
 
+Available from `PactSwift` version `v0.5.1`.
+
 Defines a matcher that can be used when defining a specific list of values (eg: defining an `enum`). 
 It is a wrapper around the `regex` matcher.
 
