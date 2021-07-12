@@ -128,7 +128,7 @@ Example:
 
 Available from `PactSwift` version `v0.5.1`.
 
-Defines a matcher that can be used when defining a specific list of values (eg: defining an `enum`). 
+Defines a matcher that can be used when expecting a specific list of values (eg: defining an `enum`). 
 It is a wrapper around the `regex` matcher.
 
 Initialiser accepts a variadic argument of types `String`, `Int`, `Decimal` and `Float`. 
