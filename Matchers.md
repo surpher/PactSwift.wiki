@@ -124,6 +124,34 @@ Example:
 }
 ```
 
+## `Matcher.OneOf(_...)`
+
+Defines a matcher that can be used when defining a specific list of values (eg: defining an `enum`). 
+It is a wrapper around the `regex` matcher.
+
+Initialiser accepts a variadic argument of types `String`, `Int`, `Decimal` and `Float`. 
+
+**Note**: the first provided value will be used as the example in the test.
+
+Example:  
+```swift
+// DSL Swift: 
+[
+  "some_string_case": Matcher.OneOf("white", "black", "yellow", "blue", "red"),
+  "some_int_case": Matcher.OneOf(5, 1, 2, 3, 4),
+]
+
+
+// DSL Objective-C: 
+// not implemented
+
+// The first provided value will be used for the consumer tests: 
+{ 
+  "some_string_case": "white",
+  "some_int_case": 5
+}
+```
+
 ## `Matcher.RegexLike(_:)`
 
 Defines the string conforming to the regex term to be returned by the provider for the given key.
