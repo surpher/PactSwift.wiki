@@ -17,7 +17,8 @@ Example:
 // DSL Objective-C:
 @{@"amount": [[PFMatcherDecimalLike alloc] value:[@123.45 decimalValue]]};
 
-// JSON from the provider should return a `Decimal`, MockServer will return: 
+// Provider should return a `Decimal`.
+// The provided value will be used in consumer unit tests: 
 { 
   "amount": 123.45
 }
@@ -41,7 +42,8 @@ Example:
 // DSL Objective-C:
 @{@"object": [[PFMatcherEachLike alloc] value:@"Teapot" min:@2 max:@10 count:@5]};
 
-// JSON from provider should return an array of `String` with two , MockServer will return: 
+// Provider should return an array of `String`.
+// The provided value will be used in consumer unit tests: : 
 { 
   "object": ["Teapot", "Teapot"]
 }
@@ -60,7 +62,8 @@ Example:
 // DSL Objective-C:
 @{@"amount": [[PFMatcherEqualTo alloc] value:@5231]};
 
-// JSON from provider should return `Int` 5231, MockServer will return: 
+// Provider should return an `Int`.
+// The provided value will be used in consumer unit tests:  
 { 
   "amount": 5231
 }
@@ -81,7 +84,8 @@ Example:
 
 @{@"sentence": [[PFMatcherIncludesLike alloc] includesAny:@[@"I'm", @"a", @"Teapot", nil] generate:@"I'm such a big Teapot"]}; // for .OR
 
-// JSON from provider should return a `String` with the provided keywords, MockServer will return: 
+// Provider should return a `String` with the provided keywords.
+// The provided value will be used in consumer unit tests:
 { 
   "sentence": ["I'm such a big Teapot"]
 }
@@ -100,7 +104,8 @@ Example:
 // DSL Objective-C:
 @{@"amount": [[PFMatcherIntegerLike alloc] value:@123]};
 
-// JSON from provider should return an `Int`, MockServer will return: 
+// Provider should return an `Int`.
+// The provided value will be used in consumer unit tests:
 { 
   "amount": 123
 }
@@ -118,7 +123,8 @@ Example:
 // DSL Objective-C: 
 @{@"some_nullable_key": [[PFMatcherNull alloc] init]};
 
-// JSON from provider should return a null value for given key: 
+// Provider should return a `null`.
+// `null` be used in consumer unit tests: 
 { 
   "some_nullable_key": null
 }
@@ -147,6 +153,7 @@ Example:
 // DSL Objective-C: 
 // not implemented
 
+// Provider should return one of the provided values matching the `Type` **and** value.
 // The first provided value will be used for the consumer tests: 
 { 
   "some_string_case": "white",
@@ -167,7 +174,8 @@ Example:
 // DSL Objective-C:
 @{@"object": [[PFMatcherRegexLike alloc] value:@"2020:01:31" term:@"\\d{4}:\\d{2}:\\d{2}"]};
 
-// JSON from provider should return a `String` and an `Int`, MockServer will return: 
+// Provider should return a value matching regex pattern.
+// The provided value will be used in consumer unit tests: 
 { 
   "object": "2020:01:31"
 }
@@ -200,7 +208,8 @@ Example:
 // DSL Objective-C:
 @{@"object": [[PFMatcherSomethingLike alloc] value:@"Teapot"], @"amount": [[PFMatcherSomethingLike alloc] value:@1]};
 
-// JSON from provider should return a `String` and an `Int`, MockServer will return: 
+// Provider should return a the `Type` of provided value (`Type` must conform to `Encodable` protocol).
+// The provided value will be used in consumer unit tests: 
 { 
   "object": "Teapot",
   "amount": 1
