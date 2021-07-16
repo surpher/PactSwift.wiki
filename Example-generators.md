@@ -103,9 +103,9 @@ Generates a random UUID value compliant with [RFC4122](https://tools.ietf.org/ht
 
 // DSL Objective-C:
 @{@"someUUID": [[PFGeneratorRandomUUID alloc] init]};
-
-// Note: generates a lowercased simple format UUID such as "385336e1d64744a88b1b3dbf4a073416"
 ```
+
+Note: generates a lowercased simple format UUID such as "385336e1d64744a88b1b3dbf4a073416". See https://github.com/surpher/PactSwift/issues/70.
 
 ## RandomDate(format: String?)
 
