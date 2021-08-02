@@ -28,6 +28,9 @@ swift test -Xlinker -L/absolute/path/to/pact-reference/rust/target/release/
 ```swift
 // This no longer works:
 mockService = MockService(port: 1234)
+
+// Use this:
+mockService = MockService()
 ```
 
 2. `MockService` has been renamed to `PFMockService` for Objective-C projects. In order for `PactSwift` to provide support on Linux a decision has been made to remove any `@objc` annotations for `MockService`. `PFMockService` has been introduced as a wrapper around `MockService`.
