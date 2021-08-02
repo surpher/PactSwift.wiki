@@ -23,7 +23,7 @@ swift test -Xlinker -L/absolute/path/to/pact-reference/rust/target/release/
 
 #### Breaking changes
 
-1. `PactSwiftMockServer` automatically assigns an available port. In order to be able to run `PactSwift` on Apple and Linux platforms, the `darwin` specific code to find an available port has been dropped.
+1. `PactSwiftMockServer` automatically assigns an available port. Since `PactSwift` runs _in-process_ on `localhost` it really does not make any sense specifying a port at init. In order to be able to run `PactSwift` on Apple and Linux platforms, the `darwin` specific code that found an available port has been dropped in favour of socket address `127.0.0.1:0` which converts to an address of a found available port.
 
 ```swift
 // This no longer works:
