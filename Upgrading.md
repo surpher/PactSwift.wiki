@@ -1,3 +1,45 @@
+# Changes in v0.6.x
+
+### Linux Support
+
+`PactSwift` now runs on Linux too, although Linux users must provide their own `libpact_ffi.so` library.  
+It can be built from Rust code found at [pact-reference/pact_ffi](https://github.com/pact-foundation/pact-reference/tree/master/rust/pact_ffi). In order to build it you must have [Rust](https://www.rust-lang.org) installed:
+
+```shell
+# Getting Rust
+curl https://sh.rustup.rs -sSf | sh
+
+# Building libpact_ffi.so
+git clone https://github.com/pact-foundation/pact-reference
+cd pact-reference/rust/pact_ffi
+cargo build --release
+
+# Building and Testing your Swift project on Linux
+cd /path/to/your/swift/project/
+export LD_LIBRARY_PATH=/absolute/path/to/pact-reference/rust/target/release/
+swift build -Xlinker -L/absolute/path/to/pact-reference/rust/target/release/
+swift test -Xlinker -L/absolute/path/to/pact-reference/rust/target/release/
+```
+
+#### Breaking changes
+
+1. `PactSwiftMockServer` automatically assigns an available port. In order to be able to run `PactSwift` on Apple and Linux platforms, the `darwin` specific code to find an available port has been dropped.
+
+```swift
+// This no longer works:
+mockService = MockService(port: 1234)
+```
+
+2. `MockService` has been renamed to `PFMockService` for Objective-C projects. In order for `PactSwift` to provide support on Linux a decision has been made to remove any `@objc` annotations for `MockService`. `PFMockService` has been introduced as a wrapper around `MockService`.
+
+```swift
+// This no longer works:
+_mockService = [[MockService alloc] init];
+
+// Use this:
+_mockService = [[PFMockService alloc] init]; 
+```
+
 # Changes in v0.5.x
 
 #### Swift Package distributed
