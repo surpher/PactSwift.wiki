@@ -1,5 +1,7 @@
 # Changes in v0.7.x
 
+# Breaking change
+
 `baseUrl` is no longer exposed on a `MockService` instance. The url for your Pact unit test is provided within the `testFunction`'s completion block allowing each of the tests to run independently.
 
 ```swift
