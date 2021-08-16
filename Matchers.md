@@ -69,6 +69,23 @@ Example:
 }
 ```
 
+## `Matcher.FromProviderState(parameter: value:)`
+
+Defines a matcher that uses Provider State injected value.
+Provided parameter is the Provider injected element and value is used in the consumer test.
+
+Example:
+```swift
+// DSL:
+["identifier": Matcher.FromProviderState(parameter:"userId", value: .int(666)]
+
+// DSL Objective-C:
+@{@"identifier": [[PFMatcherFromProviderState alloc] parameter:@"userId" withIntValue:666]};
+@{@"some-string": [[PFMatcherFromProviderState alloc] parameter:@"userId" withStringValue:@"injected-value"]};
+```
+
+See [https://pactflow.io/blog/injecting-values-from-provider-states/](https://pactflow.io/blog/injecting-values-from-provider-states/) for more context.
+
 ## `Matcher.IncludesLike(_:)`
 
 Defines a Pact matcher that expects a set of values included in the returned `String`.
