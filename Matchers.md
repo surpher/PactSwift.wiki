@@ -71,6 +71,8 @@ Example:
 
 ## `Matcher.FromProviderState(parameter:value:)`
 
+Available from `v0.8.0`.
+
 Defines a matcher that uses Provider State injected value.
 Provided parameter is the Provider injected element and value is used in the consumer test.
 
