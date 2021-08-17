@@ -77,7 +77,10 @@ Provided parameter is the Provider injected element and value is used in the con
 Example:
 ```swift
 // DSL:
-["identifier": Matcher.FromProviderState(parameter:"userId", value: .int(666)]
+[
+  "intId": Matcher.FromProviderState(parameter: "userId", value: .int(666)),
+  "stringId: Matcher.FromProviderState(parameter: "/api/v1/${stringId}", value: .string("abc-123")),
+]
 
 // DSL Objective-C:
 @{@"identifier": [[PFMatcherFromProviderState alloc] parameter:@"userId" withIntValue:666]};
