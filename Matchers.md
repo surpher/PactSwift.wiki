@@ -79,7 +79,7 @@ Example:
 // DSL:
 [
   "intId": Matcher.FromProviderState(parameter: "userId", value: .int(666)),
-  "stringId: Matcher.FromProviderState(parameter: "/api/v1/${stringId}", value: .string("/api/v1/abc-123")),
+  "stringId": Matcher.FromProviderState(parameter: "/api/v1/${stringId}", value: .string("/api/v1/abc-123")),
 ]
 
 // DSL Objective-C:
