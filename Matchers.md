@@ -98,6 +98,17 @@ Example:
 }
 ```
 
+Supported types for `value`:
+
+```swift
+.bool(Bool)
+.decimal(Decimal)
+.double(Double)
+.float(Float)
+.int(Int)
+.string(String)
+```
+
 See [https://pactflow.io/blog/injecting-values-from-provider-states/](https://pactflow.io/blog/injecting-values-from-provider-states/) for more context.
 
 ## `Matcher.IncludesLike(_:)`
