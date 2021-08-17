@@ -79,12 +79,21 @@ Example:
 // DSL:
 [
   "intId": Matcher.FromProviderState(parameter: "userId", value: .int(666)),
-  "stringId: Matcher.FromProviderState(parameter: "/api/v1/${stringId}", value: .string("abc-123")),
+  "stringId: Matcher.FromProviderState(parameter: "/api/v1/${stringId}", value: .string("/api/v1/abc-123")),
 ]
 
 // DSL Objective-C:
-@{@"identifier": [[PFMatcherFromProviderState alloc] parameter:@"userId" withIntValue:666]};
-@{@"some-string": [[PFMatcherFromProviderState alloc] parameter:@"userId" withStringValue:@"injected-value"]};
+@{
+  @"intId": [[PFMatcherFromProviderState alloc] parameter:@"userId" withIntValue:@666],
+  @"stringId": [[PFMatcherFromProviderState alloc] parameter:@"/api/v1/${stringId}" withStringValue:@"/api/v1/abc-123"]
+};
+
+// Provider should inject the values for parameter as defined in the matcher.
+// The provided `value` will be used in consumer unit tests:
+{ 
+  "intId": 666,
+  "stringId": "/api/v1/abc-123"
+}
 ```
 
 See [https://pactflow.io/blog/injecting-values-from-provider-states/](https://pactflow.io/blog/injecting-values-from-provider-states/) for more context.
