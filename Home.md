@@ -1,5 +1,3 @@
-# Welcome to the `PactSwift` wiki!
-
 ## Upgrading
 
 On notes how to upgrade from specific `PactSwift` versions see [upgrading](https://github.com/surpher/PactSwift/wiki/Upgrading).
