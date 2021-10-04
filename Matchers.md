@@ -53,7 +53,7 @@ Example:
 ## `Matcher.EqualTo(_:)`
 
 Defines the exact value (and type) expected to be returned by the provider.  
-Provided value is the value used as an example that MockService will return when running your unit tests.
+The first value in the set is the value used as an example that MockService will return when running your consumer's unit tests.
 
 Example:
 ```swift
