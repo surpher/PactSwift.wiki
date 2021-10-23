@@ -225,7 +225,7 @@ Example:
 ```
 
 The Provided `value` **must** match the regex pattern.  
-`Matcher.Regexlike(_:)` is the only Matcher that can be used to define a Request path in a Swift project. 
+`Matcher.Regexlike(value: pattern:)` is the only Matcher that can be used to define a Request path in a Swift project. 
 
 Example:
 ```swift
