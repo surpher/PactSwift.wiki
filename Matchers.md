@@ -212,10 +212,10 @@ Provided value is the value used as an example that MockService will return when
 Example:
 ```swift
 // DSL Swift: 
-["object": Matcher.RegexLike("2020:01:31", term:#"\d{4}:\d{2}:\d{2}"#)]
+["object": Matcher.RegexLike(value: "2020:01:31", pattern:#"\d{4}:\d{2}:\d{2}"#)]
 
 // DSL Objective-C:
-@{@"object": [[PFMatcherRegexLike alloc] value:@"2020:01:31" term:@"\\d{4}:\\d{2}:\\d{2}"]};
+@{@"object": [[PFMatcherRegexLike alloc] value:@"2020:01:31" pattern:@"\\d{4}:\\d{2}:\\d{2}"]};
 
 // Provider should return a value matching regex pattern.
 // The provided value will be used in consumer unit tests: 
@@ -231,7 +231,7 @@ Example:
 ```swift
  .withRequest(
    method: .GET,
-   path: Matcher.RegexLike("/hello/dear/world", term: #"^/\w+/([a-z])+/world$"#)
+   path: Matcher.RegexLike(value: "/hello/dear/world", pattern: #"^/\w+/([a-z])+/world$"#)
  )
 ```
 
