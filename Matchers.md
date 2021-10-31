@@ -30,8 +30,10 @@ Example:
 Defines the value expected to be returned by the provider as an `Array` of type defined in your expectation declaration.  
 Provided value is the template for MockService to return when running your unit tests.
 
-`count` argument defines how many elements MockServer will generate in its response. `min`, `max` and `count` need to be a positive value where `count` must be equal or greater than `min`, and equal or less than `max`.
+`count` argument defines how many elements MockServer will generate in its response. `min` can either be `0` (zero) or a positive value. `max` and `count` need to be a positive value where `count` must be equal or greater than `min`, and equal or less than `max`. 
 Given provided `min` is greater than `max` then the lesser value will be used for `min` and greater value for `max`.
+
+Setting `min: 0` indicates to the provider that the returned set can have zero elements.
 
 Example:
 ```swift
