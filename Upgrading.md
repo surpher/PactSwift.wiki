@@ -3,6 +3,8 @@
 Minimum Xcode version required is `12.4`.  
 Last PactSwift version to support Xcode up to 12.3 version is [`v0.13.1`](https://github.com/surpher/PactSwift/releases/tag/v0.13.1).
 
+Dropped support for Carthage. Linking binary frameworks has been broken from Xcode 13.3+.
+
 # Changes in v0.7.x
 
 #### Breaking change
