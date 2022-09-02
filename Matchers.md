@@ -242,6 +242,8 @@ Example:
 Defines the type to be returned by the provider. Use this matcher when declaring simple `Codable` types such as `String` and `Int`.
 Provided value is the value used as an example that MockService will return when running your unit tests.
 
+`SomethingLike(_:)` does not extract any other matchers or example generators if a nested custom type is passed into it.
+
 Example:
 ```swift
 // DSL Swift: 
